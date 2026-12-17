@@ -57,12 +57,12 @@ export default async function Page() {
       </Section>
       {/* end Metric Section */}
 
-      {/* Highlighted Services */}
+      {/* Featured Section */}
       <Section>
         <SectionHeader>
           <SectionHeadline>Featured Showcase</SectionHeadline>
           <SectionTitle>
-            Our Work that brands{" "}
+            Our Work that brands <br />
             <span className="text-muted-foreground">
               love and clients trust
             </span>
@@ -72,7 +72,8 @@ export default async function Page() {
         <MorphCaseStudy />
         {/* end Content */}
       </Section>
-      {/* end Highlighted Services */}
+      {/* end Featured Section */}
+
       {/* Industrial Section */}
       <Section>
         <SectionHeader>

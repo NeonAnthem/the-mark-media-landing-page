@@ -4,7 +4,7 @@ import NavigationProvider from "@/components/features/navigation/providers/index
 import LenisProvider from "@/components/provider/lenis-provider";
 import Footer from "@/components/ui/footer";
 import { NavbarProvider } from "@/components/ui/nav-items";
-import { hostGroteskFont } from "@/lib/fonts";
+import { primaryFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
 import { PostHogProvider } from "@/providers/posthog.provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", hostGroteskFont.className)}>
+    <html lang="en" className={cn("font-sans", primaryFont.className)}>
       <body className={cn("font-sans", `antialiased`)}>
         <PostHogProvider>
           <LenisProvider>

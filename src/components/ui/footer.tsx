@@ -125,15 +125,15 @@ export default function Footer() {
                 <div className="space-x-4 text-sm">
                   <Link
                     className="inline-flex gap-x-2 text-gray-600 hover:text-gray-800 focus:outline-hidden focus:text-gray-800"
-                    href="#"
+                    href="/terms"
                   >
                     Terms
                   </Link>
                   <Link
                     className="inline-flex gap-x-2 text-gray-600 hover:text-gray-800 focus:outline-hidden focus:text-gray-800"
-                    href="#"
+                    href="/privacy-policy"
                   >
-                    Privacy
+                    Privacy Policy
                   </Link>
                 </div>
               </div>
