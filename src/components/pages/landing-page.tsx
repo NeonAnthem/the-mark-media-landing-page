@@ -7,7 +7,6 @@ import CompaniesSection from "../ui/companies.home";
 import FooterCTASection from "../ui/footer-cta.home";
 import ProcessHomeSection from "../ui/process.home";
 import { WorkHomePage } from "../ui/work.home";
-import HeroUpdate from "./hero-update";
 
 export default function LandingPage() {
   const setText = useSetAtom(footerTextAtom);
@@ -19,7 +18,6 @@ export default function LandingPage() {
   return (
     <>
       {/* <HeroSection /> */}
-      <HeroUpdate />
       <AboutSection />
       <ProcessHomeSection />
       <WorkHomePage />

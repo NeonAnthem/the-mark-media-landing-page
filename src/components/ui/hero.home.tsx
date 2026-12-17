@@ -10,7 +10,7 @@ export default function HeroSection() {
   return (
     <Section
       className={
-        "relative z-50 h-screen bg-radial-[at_25%_25%] from-background via-background to-primary pt-24"
+        "relative z-50 h-screen bg-radial-[at_25%_25%] from-background via-background to-primary"
       }
     >
       <HeroHeading />
@@ -28,7 +28,7 @@ function HeroHeading() {
           {/* <TextAnimate animation="blurInUp" duration={0.6} className="">
             We turn your marketing spends into Measurable Revenue.
           </TextAnimate> */}
-          <h4 className="capitalize">
+          <h4 className="capitalize tracking-tight">
             We Turn Your<br></br>Marketing Spends into<br></br>Measurable
             Revenue.
           </h4>

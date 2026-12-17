@@ -1,21 +1,28 @@
+import FooterGallerySection from "@/components/blocks/footer-gallery-section";
+import MetricsSection from "@/components/blocks/metrics-section";
 import {
   Section,
+  SectionContent,
   SectionHeader,
   SectionHeadline,
   SectionTitle,
 } from "@/components/features/section/index.section";
 import MorphCaseStudy from "@/components/pages/case-studies/morph.cs";
 import GridClientComponent from "@/components/pages/client.block/grid.client";
-import DefaultHeroComponent from "@/components/pages/hero.block/default.hero";
+import { HeroComponent } from "@/components/pages/hero.block/default.hero";
 import ExpertiseSlider from "@/components/pages/sliders/expertise.slider";
 import { Button } from "@/components/ui/button";
 import { CLIENTLOGOS } from "@/data/clients.data";
+import { phCapture } from "@/utils/sessions/capture-server.ph";
 
-export default function Page() {
+export default async function Page() {
+  await phCapture({ eventName: "home_landing_page_view" });
+
   return (
     <>
-      <Section className="pt-14.5 pb-0">
-        <DefaultHeroComponent />
+      <Section className="" spacing={"none"}>
+        {/* <DefaultHeroComponent /> */}
+        <HeroComponent />
       </Section>
       {/* Client Logo Showcase */}
       <Section className="">
@@ -41,6 +48,15 @@ export default function Page() {
         {/* end CTA */}
       </Section>
       {/* end Client Logo Showcase */}
+
+      {/* Metric Section */}
+      <Section>
+        <SectionContent>
+          <MetricsSection />
+        </SectionContent>
+      </Section>
+      {/* end Metric Section */}
+
       {/* Highlighted Services */}
       <Section>
         <SectionHeader>
@@ -72,6 +88,9 @@ export default function Page() {
         {/* end Content */}
       </Section>
       {/* end Industrial Section */}
+      <Section>
+        <FooterGallerySection />
+      </Section>
     </>
   );
 }

@@ -2,8 +2,11 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { IconArrowUpRight } from "@tabler/icons-react";
 import Image from "next/image";
+import { PropsWithChildren } from "react";
 
 export default function ExpertiseSlider() {
+  const mock = [{ label: "F&B" }, { label: "Fitness" }, { label: "Corporate" }];
+
   return (
     <div className="" data-block="contain">
       <div
@@ -38,11 +41,15 @@ export default function ExpertiseSlider() {
         {/* Information block */}
         <div className="flex flex-col justify-between">
           {/* Slider */}
-          <div className={cn("flex items-center gap-4")}>
-            <p>F&B</p>
-            <p>F&B</p>
-            <p>F&B</p>
-          </div>
+          <SliderWrapper>
+            {mock?.map((item, index) => (
+              <SliderTrigger
+                key={index}
+                label={item?.label}
+                isActive={index === 0}
+              />
+            ))}
+          </SliderWrapper>
           {/* end Slider */}
 
           {/* Information */}
@@ -111,6 +118,30 @@ export default function ExpertiseSlider() {
         </div>
         {/* end Information Block */}
       </div>
+    </div>
+  );
+}
+
+function SliderWrapper({ children }: PropsWithChildren) {
+  return <div className={cn("flex items-center gap-4")}>{children}</div>;
+}
+
+function SliderTrigger({
+  label,
+  isActive,
+}: {
+  label: string;
+  isActive: boolean;
+}) {
+  return (
+    <div>
+      <p
+        className={cn("text-lg text-muted-foreground font-medium", {
+          "text-foreground": isActive,
+        })}
+      >
+        {label}
+      </p>
     </div>
   );
 }

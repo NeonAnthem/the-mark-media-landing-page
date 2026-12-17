@@ -1,15 +1,15 @@
 import ContactFormDialog from "@/components/dialog/contact-form";
+import NavigationBar from "@/components/features/navigation/components/bar.navigation";
+import NavigationProvider from "@/components/features/navigation/providers/index.provider";
 import LenisProvider from "@/components/provider/lenis-provider";
-import DefaultNav from "@/components/ui/default.nav";
 import Footer from "@/components/ui/footer";
-import { geistMono } from "@/lib/fonts";
+import { NavbarProvider } from "@/components/ui/nav-items";
+import { hostGroteskFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
+import { PostHogProvider } from "@/providers/posthog.provider";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
 import "./globals.css";
-
-const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: "The Mark Media - Elevate Your Brand with Strategic Digital Marketing",
@@ -23,26 +23,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", geist.variable)}>
-      <body
-        className={cn(
-          "font-sans",
-          `antialiased`,
-          geist.variable,
-          // fontSpaceGrotesk.variable,
-          // openSauceTwoFont.variable,
-          geistMono.variable,
-        )}
-      >
-        <LenisProvider>
-          <DefaultNav />
-          <main className="**:data-[block=contain]:px-4 sm:**:data-[block=contain]:px-0 sm:**:data-[block=contain]:container sm:**:[data-block=contain]:mx-auto selection:bg-primary">
-            {children}
-          </main>
-          <Footer />
-          <ContactFormDialog />
-        </LenisProvider>
-        <SpeedInsights />
+    <html lang="en" className={cn("font-sans", hostGroteskFont.className)}>
+      <body className={cn("font-sans", `antialiased`)}>
+        <PostHogProvider>
+          <LenisProvider>
+            <NavigationProvider>
+              <NavbarProvider
+                initState={{
+                  isDark: false,
+                  isOpen: false,
+                  items: [],
+                  activeChild: undefined,
+                }}
+              >
+                <NavigationBar />
+                <main className="**:data-[block=contain]:px-4 sm:**:data-[block=contain]:px-0 sm:**:data-[block=contain]:container sm:**:[data-block=contain]:mx-auto selection:bg-primary">
+                  {children}
+                </main>
+                <Footer />
+                <ContactFormDialog />
+              </NavbarProvider>
+            </NavigationProvider>
+          </LenisProvider>
+          <SpeedInsights />
+        </PostHogProvider>
       </body>
     </html>
   );

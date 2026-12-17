@@ -33,7 +33,7 @@ export default function DefaultNav() {
   ];
 
   return (
-    <div className="">
+    <div className="dark">
       {/* Mobile Nav */}
 
       <AnimatePresence key={"mobile-nav"}>

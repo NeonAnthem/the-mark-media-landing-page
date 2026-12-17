@@ -2,10 +2,11 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* stylelint-disable-next-line at-rule-no-unknown */
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --color-base: oklch(1 0 0);
+  --color-extreme: oklch(1 0 0);
   --color-00: oklch(0.9791 0 0);
   --color-50: var(--color-gray-50);
   --color-100: var(--color-gray-100);
@@ -23,17 +24,18 @@
   /* --brand-1: #010814; */
   /* --brand-2: #aac6ea; */
   /* --brand-3: #8BB3F9; */
-  --primary: #d2ec8b;
+  --primary: oklch(0.9026 0.1256 121.22);
   --primary-foreground: oklch(0 0 0);
+  --brand-2: #5fcd76;
 
   --secondary: oklch(0.6536 0.1676 260.61);
   --secondary-foreground: oklch(0.1321 0.0322 250.92);
 
   --contrast: oklch(0.7651 0.1102 261.24);
 
-  --base: var(--color-base);
-  --background: var(--color-00);
-  --foreground: var(--color-950);
+  --extreme: var(--color-extreme);
+  --background: var(--color-950);
+  --foreground: var(--color-50);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);

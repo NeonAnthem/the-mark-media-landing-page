@@ -1,5 +1,10 @@
-export { Section } from "./default.section";
+export { SectionContent } from "@/components/features/section/components/content.section";
+export { Section } from "@/components/features/section/element.section";
+export {
+  SectionDescription,
+  SectionHeader,
+  SectionHeadline,
+  SectionTitle,
+} from "./components/header.section";
 
-export * from "./header.section/index.header.section";
-
-export type * from "./header.section/index.header.section";
+export { SectionFooter } from "./components/footer.section";
