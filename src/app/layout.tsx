@@ -2,7 +2,7 @@ import ContactFormDialog from "@/components/dialog/contact-form";
 import NavigationBar from "@/components/features/navigation/components/bar.navigation";
 import NavigationProvider from "@/components/features/navigation/providers/index.provider";
 import LenisProvider from "@/components/provider/lenis-provider";
-import Footer from "@/components/ui/footer";
+import Footer from "@/components/templates/footer/footer";
 import { NavbarProvider } from "@/components/ui/nav-items";
 import { primaryFont } from "@/lib/fonts";
 import { cn } from "@/lib/utils";
